@@ -1,0 +1,32 @@
+name: Deploy GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download and extract site.zip from ywk-samsung
+        run: |
+          curl -fL -o site.zip https://raw.githubusercontent.com/bristonplay-debug/ywk-samsung/main/site.zip
+          mkdir -p _site
+          unzip -q site.zip -d _site
+          find _site -type f \( -name '*.html' -o -name '*.js' -o -name '*.json' -o -name '*.css' -o -name '*.xml' -o -name '*.txt' \) -exec sed -i 's|https://ywkplay.netlify.app|https://y.bristonplay.top|g' {} +
+          ls -la _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
