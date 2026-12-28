@@ -17,9 +17,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Download and extract site.zip from ywk-samsung
+      - name: Download and extract site zip from ywk-samsung
         run: |
-          curl -fL -o site.zip https://raw.githubusercontent.com/bristonplay-debug/ywk-samsung/main/site.zip
+          curl -fL -o site.zip https://raw.githubusercontent.com/bristonplay-debug/ywk-samsung/main/ywk-samsung-site.zip
           mkdir -p _site
           unzip -q site.zip -d _site
           find _site -type f \( -name '*.html' -o -name '*.js' -o -name '*.json' -o -name '*.css' -o -name '*.xml' -o -name '*.txt' \) -exec sed -i 's|https://ywkplay.netlify.app|https://y.bristonplay.top|g' {} +
